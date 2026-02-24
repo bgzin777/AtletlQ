@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>AtletIQ - Dashboard Pro</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Manifest PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#22d3ee">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>AtletIQ ⚽ </h1>
+
+    <!-- FORM -->
+    <div class="form-card">
+        <input type="text" id="nomeAtleta" placeholder="Nome do Atleta">
+        <input type="number" id="distancia" placeholder="Distância">
+        <select id="unidadeDistancia">
+            <option value="km">Km</option>
+            <option value="m">Metros</option>
+        </select>
+        <input type="number" id="tempo" placeholder="Tempo (min)">
+        <input type="number" id="velocidade" placeholder="Velocidade média (km/h)">
+        <input type="number" id="batimentos" placeholder="Batimentos (bpm)">
+        <button onclick="gerarScore()">Gerar Laudo</button>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="dashboard">
+        <div class="card">
+            <h3>Atleta</h3>
+            <p id="cardAtleta">--</p>
+        </div>
+        <div class="card blue">
+            <h3>Distância</h3>
+            <p id="cardDistancia">--</p>
+        </div>
+        <div class="card green">
+            <h3>Score</h3>
+            <p id="cardScore">--</p>
+        </div>
+        <div class="card yellow">
+            <h3>Nível</h3>
+            <p id="cardNivel">--</p>
+        </div>
+        <div class="card red">
+            <h3>Sugestão</h3>
+            <p id="cardSugestao">--</p>
+        </div>
+        <div class="card purple">
+            <h3>Evolução</h3>
+            <p id="cardEvolucao">--</p>
+        </div>
+        <div class="card pink">
+            <h3>Cond. Cardíaca</h3>
+            <p id="cardCardiaca">--</p>
+        </div>
+    </div>
+
+    <!-- LAUDO -->
+    <div class="laudo-card">
+        <h2>Laudo Inteligente - AtletIQ</h2>
+        <pre id="relatorio">Nenhum laudo ainda.</pre>
+    </div>
+
+    <!-- GRAFICO -->
+    <div class="grafico-card">
+        <h2>Evolução do Score (Eletro)</h2>
+        <canvas id="graficoScore"></canvas>
+    </div>
+
+</div>
+
+<!-- Service Worker -->
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js')
+  .then(() => console.log('Service Worker registrado'));
+}
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
